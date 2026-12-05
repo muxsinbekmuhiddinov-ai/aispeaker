@@ -36,7 +36,7 @@ def raw8_to_wav(raw_bytes: bytes, sample_rate: int = 8000) -> bytes:
 
 
 async def tts_to_mp3(text: str, out_path: str):
-    communicate = edge_tts.Communicate(text, voice="ru-RU-DmitryNeural")
+    communicate = edge_tts.Communicate(text, voice="uz-UZ-MadinaNeural")
     await communicate.save(out_path)
 
 
@@ -69,12 +69,12 @@ def ask():
     response = ai_client.models.generate_content(
         model="gemini-2.5-flash",
         contents=[
-            "Пользователь задал вопрос голосом. Ответь коротко (1-2 предложения), "
-            "понятно и без звёздочек, списков и эмодзи.",
+            "Foydalanuvchi ovozli savol berdi. Faqat o'zbek tilida (lotin alifbosida), "
+            "qisqa (1-2 gap), tushunarli qilib, yulduzcha, ro'yxat va emojilarsiz javob ber.",
             types.Part.from_bytes(data=wav_bytes, mime_type="audio/wav"),
         ],
     )
-    answer = (response.text or "Я не расслышал вопрос, повторите пожалуйста.").strip()
+    answer = (response.text or "Savolni eshita olmadim, iltimos qaytadan ayting.").strip()
     print("Ответ ИИ:", answer)
     return Response(text_to_pcm16(answer), mimetype="application/octet-stream")
 
