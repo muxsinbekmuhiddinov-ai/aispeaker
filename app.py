@@ -67,7 +67,7 @@ def health():
 def ask():
     wav_bytes = raw8_to_wav(request.get_data())
     response = ai_client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-2.5-flash-lite",
         contents=[
             "Foydalanuvchi ovozli savol berdi. Faqat o'zbek tilida (lotin alifbosida), "
             "qisqa (1-2 gap), tushunarli qilib, yulduzcha, ro'yxat va emojilarsiz javob ber.",
